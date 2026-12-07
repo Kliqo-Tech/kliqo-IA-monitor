@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA Monitor - Kliqo</title>
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAQKADAAQAAAABAAAAQAAAAABGUUKwAAAMUElEQVR4Ae1bC3BU1Rn+7+a5eRISXuGREMgDQiIISARKBXmD+IDWSkUtto60nXbs1EdtS2nt0DId+5jpjNbWSlVgBBVLASeARUQegoIhYEIgT0pCkJCQQF6b3dv/+3c37N3n3buRJpaT2d17zz3nP+f//sf5z39uiG6Wmwj8XyOgGOU+JTs7PqLT1N+kqFFGafREP5uqdFgibZcvnT7dYoReUAAMGpGVYVLoHlKUeaRSDilqEv9GGhm4x/oo1Emq0kgKlaqquktVaWt9TVmFXvq6AEhJGzMkQrE9o6i0gplPIuaaB+IiX3rH+gLbKTwtkOcv1dakKsqrFtX020vVJXWBBg0IQOrI0XNVm+kFRTFlqKotEL1e8ZznygKyVSgm26rayrO7/E0qzN/D1PTMB4hMmxRFGcjq5a9pL3umskawpqrKsvik/hUtTZdP+pqgTw1IHZE1m6lsY7bNvUfVfbHhq55Ng6iN1WFJbU3ZHm+tvAIwID13cLhqOcwopvUtyXuyyDww/2qV1WQpuFhZWe/ewuRegfsw1fIs21GfZx68QIDMS3qYGvks7t2LhwYMTs9JV1RbETdMcG/cx++bVcV0y4Wq0ipXPjw1QLUtZcS+bMxDCxJ4iVzqyjyuw90reK2fxwGOe3XAe6ia1dJFqpWXSrY72J6muN3imbgoTSPvNxx1iB9WbTZSTCYKiwz3pO+9q0stmwJ4I3repRJO8nqR8LZDPcXLx/BgPH9Xh4UiY6NpxMQsGjZ+NCUMTqbwKGDrAMIxiisoCoeU/orDeXU3sXVZqfnCZao+epqqjpRQZ2s7hUdGdD8PfMHjKeo5S5SS6xo2azQAsT2LUCK9wATtLcD8qK/k08wf3EdD8kZSRFQkmcLYstw1wKFUkKJoSoC4QiQdwZJ2AsX9bVYr3b7SQrXFFfTe85up8vBnDLReEESLkoRHou59g0YMQzNysmxW2wlmTdcGB8yPXzqDFq15hCKiIyUwbq5toPqyc9R6ucXhgR1QAhCeQ2JqMg2bkCmqB7PxVsKZFvqfO15GDZUX4MopbkA/0a7+aYNE/TuuttE7z7xEJYVHGATd25EOFk7++YrSMue4Gg1wVur5hRSHTRhN83+2gsJYUp3X2unA33bQsS3v09XPm9jfuIbNdpzBMLRj8vLZNPcnyz2sDFLH86Kt++nDv/yLGirqROoyHwYwLjmBJn9zDk17bDFFxkQL8JcqaqWdKdxvUOuTJU2vhKSUZJ7kKm4dGBhmZv5PV9CQselk7eyiHWv+QYde3inqHcaTwYTcP6iHbdd9VkVZd4xnX8EWZ7NrAUDs6uikwt9soH//4U1qa7oqzg718uG+Xe2dVP5hsdj/qOl5ZE6IkTFO7zkmvz65vP7Ayib1QkvjpQZnlecy6Hzi5xe2mDRiEKVNzpZWJ3cepuNv7RNHKPbvp6/TEbKpcSu7ZkCFr9Q10Bvf/xMdfX03hTuYdiejsHZExETR0Q176OwHRbAMGjUtj+IG9nPTOPeevu+NAdBlo+SRgyk6MZalZhGVdTLmeyj7k862dsqYmkuDc9IInj3CHEU1H5fS6yvXiXRxr12btBQxDsAr3nZQmI5ls+g3NEXqtC313QVWdS90YMvmxDiCSl+92CSOKixCY02evbiPhVV41PR8WvzLlfa1nD38J2/spd3rNhKcGhypnoJxPy+vFb8DwKLjYsTh6unr3sYQACAiyxNLAxqAjz+xQWJwilMenkeznvg6RbPtguG9f3yTPnqtkP0CBzes9roLWw78hRUaBCvCx/uCEpBkEKNqaQEA/NmYMV/LGXrAQUbFm2nO0w/QrcvuYGdlooaqetrxi1fEjrHk6TWf6zPADo/v+EtmwYIwWgwD0C1xP8hD5QdmDqPFz62k9NtyZNJn9xfTjtWvUEP1BbF/oxOHyAUEJtAdLBkgZhgAD8xdKqARMIucOZNo4eqHJfjpYk04wh5+Ly9xlvYO3fbukyc/wPvs4+WBYQCEljCtnYl9eSOasepumvG9e8S2O1paZX0/tvl9vg8Lzt69TNqzygV9z4d+a0IDQEhfH7yr00KxSQkcHT5I4+6ayvZvkciuePshWbujYjm7dr2534ndqIfGAQAjEL6DIUtbB6XmjaIlv36UUvMzCPfOgi2yOLovgvkQaRoKhJyMyS+DAHvPY4k/+PKTsj+Ad5JdGk8OWpG7qIDSC8Y6lktN7xBvHOYXAgghAQBnB5u+80dfo3t/97jE9hUHT9LWp14UhwepI9bHur/4V9+ihEFJEv2FyHWPdg8NAI4BsE0teGS+OLYjr+2iTY//no5v2Uc716ynT9/eL0sdYoGBWcNo/s8fkoyOv7ihR7nTQSwkAEAfGxREde8+9yoHN+upq61TNkVhnK1BpFdfWi3gWLh+7LzJnNBYwLs6RI69o4QGAKu4le1/65Mv0uH1hWIOAAQFu8JrDVeocO1G8QMwB/iDGd+9m3dw42Rr2xsgMA4A+x8w2XKxUVJTEWbeyDCTrgXb3PIDxXTo7+8SQl74A9QtWP0QxXMuALvBHikOX2iElnEAMJoMrNiTET4mgcTlgb9up2pOZGJlQCZpQOZQmst7AyHhjGflzsCXj3H1UgoNAIyiFbrHuIjTLa0dbAobqO3KNXGC8AfjFt9Ok5bfGaIpBBjcYzaeFYYBcAXeTfM9RkEe//yJctr3563iJ9DAarHSzB8uo+G3Zopv8OgUVIXrbILqSIYBsOu/HEPziIElAR/w8cb3qHTPJ/YMMi+h0fExtICXRnNCrOGMTnDserYOAYBuF6CHfwmFsVHavW6T5P+QMMWqMPSW0TTziWUhOcRQ4grjADi0DgkJvQVRY0NlnRxqOPcGyBlMun8W5S+ZyvuHTr2kBFCYHo7NQnlxxTAAkvd3xPz2Iyp9dogcHhKaxdsO2A80mAYWgjlPL6dB2cMlgxQQBYzLJmVCGk2G5S/9ctCQNwQApNfe0sZqayNzUpw9K8vXugv3388HH60NzZLNQZo9bkAiLeQTJpwxOnMKvughF5iSMYSi0JavcU4oGuWrg596QwAgAGqsqaeOa8jkRtHYBVMkQelnHM0jmAJOdGqOn5EwGQ+xo0yfkkNznvqGJFB92jWEzUtr7sICWVJb+QDlCh/HBTqP0EzA5cYgAHZbrj1ZySqo0vj7ZlDmjHxJU/ucuMuguESOQHWLBOEPJrI/+CpnkpBMcdcERJIdrW00gcfLmjVB1L76aKmcGuNYzUjRJPN1H42xvSHH19p4lXIX3CYRHk5orl1ulnM6JEOgmr4+iAZxtDX124vskhM7tk8fTKYXjKGY/glUxwDjiMxJJyrOLKn12T++X8Zsb26V7DLOInVqgMfRmMZ1BH06zFKa/thdNIvzAcjtw5brTlXS+aJymThYEo0Ag0ijw23zp19qCmXNHE9gyF3KAgM3C4+MpMZz9VRx8JQctsalJNLwidk0cPRQoYVzwu2cWi96+wO7M5WOAb88TodDAgDqD4eUt2Sa7PJSRg6REx+7NDSkNTODlBED4NfVe7v2EMzY1+DARIDjsQCWhQ9ELpTUcHZ5C53ZVySaoCHu/8YDAE1OEC8ec39s1nW9HwBpYoIn+Di7fP8JOfNLzcsgc7845ovZYbP05p291YkVMJPuRUDiamgSVP0/n56lqo9KeBVqDZZ5kLY4eOwexhV0MvqKDKjJmx/sF8ADNN0uWQ357kGDvwACdhCMvyPEc1H5FRmzn1dk8O7MkBFZpWzOw70Iw++8MTEEJ721QCjMU6nr+0GYq8faoSpUqDHM3spR0PPiBK3wpu3oAQBHF2/xm9bN2mZ9/054Yt7cOfEAQN6kVNT1WNa+LEV4YZ7c3xIFf165tCpRaxmxKm/euq+BAh7Ai1XpWutt7l4BuFh5sp7fqvwOe942u0v31rUv1MHzURt48famODjQhMKuLLVcaaiIT0ou586LGEW9byO6kvifXkPyLHsWoPpobfWZbb4m4xMAdGhpajgZn9j/CC/B09iOgnqD1NeAN6IeNs+BE/5lZkVt1dl/+hvTLwDo2HLlcoU5afBmjvT5dRwlm4mbJdCxRzr+aN/AZ/Z9BhhnqfM/TdFLFgpbWV9VVhRoEkGFaoPSskcytveyX5jLtjWG1as3/dtcCYt9F28v3unxf5vzhiLC5khLeBIfjkV7e36j6vh8ur0zoqvRPcK7UePfHOcmAn0cgf8CKNH+kxcE5aYAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="description" content="IA Monitor - Kliqo reúne tokens, cotas e mensalidades de Claude Code, Codex e Gemini CLI em um app desktop que lê os registros no seu computador.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  confiante e técnica, frases curtas, português do Brasil
+   IDEA   o próprio app: vidro escuro sobre brilhos, como a janela do IA Monitor
+   PICTURE a janela do painel com a faixa de cotas e um aviso flutuando, em perspectiva
+   COLOUR noite #06060d, lilás #b9a6ff, azul #8ea3ff, menta #74e8b0 só para "ativo"
+   TYPE   Inter 800 nos títulos, Instrument Serif itálico no destaque, JetBrains Mono nos números */
+:root{color-scheme:dark;
+ --bg:light-dark(#eef0fa,#06060d);--ink:light-dark(#15122e,#f4f2ff);--mut:light-dark(#5f5b80,#a19ebd);
+ --lav:light-dark(#6d4ae8,#b9a6ff);--blu:light-dark(#4f6bff,#8ea3ff);--mint:light-dark(#0f8a5f,#74e8b0);
+ --g1:light-dark(rgba(255,255,255,.78),rgba(255,255,255,.075));--g2:light-dark(rgba(255,255,255,.52),rgba(255,255,255,.025));
+ --line:light-dark(rgba(80,70,160,.16),rgba(255,255,255,.1));--hi:light-dark(rgba(80,70,160,.28),rgba(255,255,255,.2));
+ --glow1:light-dark(rgba(167,139,250,.45),rgba(124,92,255,.42));--glow2:light-dark(rgba(122,162,255,.4),rgba(54,87,255,.34));
+ --grid:light-dark(rgba(59,47,143,.05),rgba(255,255,255,.035));--on:light-dark(#fff,#140b30);
+ --cc:#b8a0f0;--cx:#90ebbf;--gm:#89b9ff;
+ --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;--serif:"Instrument Serif",Georgia,serif}
+/* tema escuro fixo */
+:root[data-theme]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:-10%;z-index:-2;pointer-events:none;
+ background:radial-gradient(40% 45% at 12% 0%,var(--glow1),transparent 70%),radial-gradient(45% 50% at 70% 105%,var(--glow2),transparent 70%),radial-gradient(30% 35% at 100% 30%,light-dark(rgba(240,171,252,.3),rgba(179,77,255,.25)),transparent 70%)}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:56px 56px;
+ mask-image:radial-gradient(80% 70% at 50% 30%,#000 30%,transparent 100%)}
+a{color:inherit}
+img{display:block}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+.glass{background:linear-gradient(160deg,var(--g1),var(--g2));border:1px solid var(--line);border-top-color:var(--hi);border-radius:20px;
+ backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);box-shadow:0 30px 60px -30px rgba(10,6,40,.55)}
+.mono{font-family:var(--mono)}
+.tag{display:inline-flex;align-items:center;gap:8px;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lav);box-shadow:0 0 12px var(--lav)}
+h1,h2,h3{margin:0;line-height:1.05;text-wrap:balance;letter-spacing:-.025em}
+h1{font-size:clamp(40px,6vw,72px);font-weight:800}
+h2{font-size:clamp(32px,4.2vw,52px);font-weight:800}
+h3{font-size:19px;font-weight:600;letter-spacing:-.01em}
+em{font:italic 400 1.08em var(--serif);letter-spacing:0;background:linear-gradient(100deg,var(--lav),var(--blu) 60%,var(--mint));-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+p{margin:0}.lead{color:var(--mut);font-size:17px;max-width:60ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:600;text-decoration:none;border:1px solid var(--line);background:var(--g1);transition:transform .2s,border-color .2s,box-shadow .2s;cursor:pointer;font-size:15px;color:var(--ink)}
+.btn:hover{transform:translateY(-2px);border-color:var(--hi)}
+.btn:focus-visible,summary:focus-visible,.copy:focus-visible{outline:2px solid var(--lav);outline-offset:3px}
+.btn.pri{background:linear-gradient(120deg,var(--lav),var(--blu));color:var(--on);border-color:rgba(255,255,255,.4);box-shadow:0 10px 34px -8px var(--lav)}
+.btn.pri span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.28)}
+/* progresso e navegação */
+#progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:60;background:linear-gradient(90deg,var(--lav),var(--blu),var(--mint))}
+nav{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.on{background:light-dark(rgba(238,240,250,.7),rgba(6,6,13,.6));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}
+.mark{width:30px;height:30px;background:var(--ink);-webkit-mask:url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/Pgo8IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDIwMDEwOTA0Ly9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9UUi8yMDAxL1JFQy1TVkctMjAwMTA5MDQvRFREL3N2ZzEwLmR0ZCI+CjxzdmcgdmVyc2lvbj0iMS4wIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiB3aWR0aD0iMjAwMC4wMDAwMDBwdCIgaGVpZ2h0PSIyMDAwLjAwMDAwMHB0IiB2aWV3Qm94PSI5MCA5MCAxODIwIDE4MjAiCiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0Ij4KCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAwMDAwLDIwMDAuMDAwMDAwKSBzY2FsZSgwLjEwMDAwMCwtMC4xMDAwMDApIgpmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiPgo8cGF0aCBkPSJNODI0NSAxODkzOSBjLTMxOTYgLTYgLTM0MTAgLTkgLTM3MTAgLTM4IC0yMTEgLTIxIC00NzQgLTY3IC02NDUKLTExMyAtNDEgLTExIC04OCAtMjMgLTEwNSAtMjggLTcwIC0xOCAtMzA4IC0xMDEgLTQwMCAtMTQxIC0yMDIgLTg2IC00NzUKLTIzNSAtNjI1IC0zNDAgLTMwIC0yMiAtODEgLTU3IC0xMTIgLTc5IC0xNjQgLTExNSAtMzk0IC0zMjcgLTU1MiAtNTEwIC0zMjMKLTM3MiAtNTYwIC04MDcgLTcxMyAtMTMxMCAtNTEgLTE2NyAtNjQgLTIyNSAtOTggLTQyMCAtMzIgLTE4MiAtNDIgLTI3MSAtNjAKLTU0NSAtMTIgLTE4NiAtMTQgLTk3OSAtMTQgLTUxNTAgLTEgLTQ3NzQgMSAtNTIwNiAyOSAtNTQ2MCAzNiAtMzI3IDYzIC00NzAKMTMwIC03MTAgNjMgLTIyMiA3NCAtMjU0IDEzMSAtMzgyIDExIC0yNCAxOSAtNDUgMTkgLTQ4IDAgLTE0IDEwOCAtMjM4IDE1NwotMzI1IDE3MyAtMzA3IDM0OSAtNTM3IDU4OSAtNzcxIDE3NSAtMTcwIDI4NyAtMjYxIDQ3MyAtMzgzIDU0NCAtMzYwIDEwNTkKLTUzNSAxNzUxIC01OTggMjEyIC0xOSAxMDc3NiAtMTkgMTA5NTUgMCA1NjAgNjAgOTI3IDE1NyAxMzE1IDM0OSA2NDAgMzE2CjExMzQgNzcyIDE0OTIgMTM3OCA1MCA4MyAxMzcgMjYxIDE4OCAzODAgMjMgNTUgNDYgMTA5IDUxIDEyMCAyMyA1MyA5OSAzMDIKMTIyIDQwMCA1NCAyMzEgNzggMzkzIDEwOSA3MzAgMTkgMjA3IDE5IDEwMzIzIDAgMTA1MzUgLTQ4IDUyOCAtOTYgNzY5IC0yMzIKMTE0MyAtODEgMjI1IC0yMjUgNTEwIC0zNjIgNzE3IC0zNzYgNTY4IC04OTIgMTAwNSAtMTUxOCAxMjgzIC0zMzQgMTQ5IC02ODAKMjQ0IC0xMDQwIDI4NiAtNTIgNiAtMTMzIDE2IC0xODAgMjMgLTEwNyAxNCAtMjYxMiAxNyAtNzE0NSA3eiBtNjg3MCAtMTE0MwpjMzkyIC02MSA2MzQgLTEzNSA5MTMgLTI4MiAyNzUgLTE0NCA0NDYgLTI2NyA2NjAgLTQ3NiA0NjAgLTQ0OCA3MzIgLTk5NyA4MjYKLTE2NjMgNDIgLTMwMiA0MSAtMTYwIDQxIC01MTMwIDAgLTQ0NDIgLTEgLTQ3NjEgLTE3IC00OTIwIC0xNiAtMTUzIC0zNSAtMjc4Ci02OSAtNDYwIC0xMiAtNjIgLTgyIC0zMTggLTk5IC0zNTggLTUgLTEyIC0yNyAtNjkgLTUwIC0xMjYgLTE1OCAtNDAxIC00MjAKLTc3MCAtNzQwIC0xMDQ1IC00NDQgLTM4MSAtOTQ2IC01OTQgLTE1NTAgLTY1NyAtMzMyIC0zNSAtNzA3IDEwIC0xMDA4IDEyMQotMjczIDEwMCAtNjEzIDI5OCAtODI3IDQ4MCAtMzcxIDMxNyAtNjUxIDYyNSAtMTE1NiAxMjcxIC0xODggMjQxIC03NDYgOTg3Ci04MjkgMTEwOSAtMzAgNDQgLTk2IDEzNSAtMjMxIDMxNSAtNTcgNzcgLTEzMyAxODEgLTE2OSAyMzIgLTc3IDEwOSAtMjY1IDM2NgotNDAwIDU0OCAtNTMgNzIgLTExMiAxNTMgLTEzMCAxODAgLTE5IDI4IC03MyAxMDIgLTEyMCAxNjUgLTQ3IDYzIC0xMTkgMTYyCi0xNjAgMjE5IC00MSA1NyAtMTIyIDE2OCAtMTgwIDI0NiAtNTggNzkgLTE3MCAyMzIgLTI1MCAzNDEgLTgwIDEwOCAtMTcwIDIzMQotMjAxIDI3MyAtMTUwIDIwNCAtMjA3IDI4MyAtMjQ0IDMzNSAtNjggOTcgLTE0NCAxOTkgLTE3MyAyMzYgLTE2IDE5IC04NiAxMTUKLTE1OCAyMTMgLTE4MCAyNDggLTI5MSAzOTkgLTM4OSA1MjcgLTE5IDI1IC05NCAxMjYgLTE2NiAyMjUgLTMzOSA0NjEgLTczMwo5NzQgLTEwNDQgMTM2MCAtMTEyIDEzOSAtMjc1IDM1MSAtMzEyIDQwNSAtMzQgNTAgLTkzIDE3MyAtMTE3IDI0NCAtNTggMTY5Ci02MyAzODAgLTE0IDU1MSAxNSA1MSA3MiAxNjcgMTExIDIyNSA2OCAxMDAgMTkzIDIzMSAyODcgMzAwIDI2IDE5IDMyNiAyNTMKNjY2IDUyMCAzNDAgMjY3IDY1MCA1MDkgNjg5IDUzOSAxMDEgNzcgMTMwIDk5IDIwNSAxNjEgMzggMzAgMTIzIDk4IDE5MSAxNTAKNjcgNTIgMTI3IDEwMCAxMzMgMTA1IDYgNiA1NCA0NCAxMDYgODUgNTIgNDEgMTUyIDEyMCAyMjEgMTc1IDExNCA5MSAzODggMzA2CjQ0OSAzNTQgMTQgMTEgMTUxIDEyMCAzMDUgMjQyIDE1NCAxMjMgMzU5IDI4NSA0NTUgMzYyIDMxMyAyNDggMTIwNyA5NzMgMTIzMAo5OTcgMyAzIDI4IDIzIDU1IDQ1IDI4IDIyIDU5IDQ4IDcwIDU4IDExIDEwIDc2IDY0IDE0NCAxMjAgNjggNTYgMTY3IDEzOCAyMjAKMTgxIDQ4OSA0MDMgOTA1IDY0NyAxMzUxIDc5MiAxNjggNTUgNDg1IDExNyA2NTAgMTI4IDE0NyA5IDcyOSAtMyA4MjUgLTE4egptLTcwNzAgLTQ5IGMxODkgLTM5IDI3NCAtNjcgNDEyIC0xMzMgMjA0IC0xMDAgNDM3IC0zMzEgNTI1IC01MjQgNzIgLTE1OCA4OAotMjA3IDExMyAtMzYzIDU4IC0zNTUgLTY4IC03NDYgLTM1NCAtMTEwMiAtMTE3IC0xNDcgLTMwNyAtMzE4IC01OTUgLTUzOCAtNTIKLTQwIC0yMTUgLTE2NiAtMzYyIC0yODIgLTE0NyAtMTE1IC0zMDAgLTIzNSAtMzM5IC0yNjUgLTcyIC01NSAtMjM1IC0xODMKLTM1MSAtMjc1IC0zNCAtMjcgLTkxIC03MiAtMTI2IC0xMDAgLTM1IC0yNyAtMTAzIC04MSAtMTUzIC0xMjEgLTEzNCAtMTA2Ci02OTIgLTU0NSAtNzMwIC01NzQgLTE4IC0xNCAtMTM1IC0xMDYgLTI2MCAtMjA1IC0xMjUgLTk5IC0yNTMgLTIwMCAtMjg1Ci0yMjUgLTY1IC01MSAtMjg4IC0yMjcgLTUzMCAtNDIwIC05MSAtNzIgLTE4NCAtMTQ2IC0yMDYgLTE2MyAtMjMgLTE4IC0xMzUKLTEwNiAtMjQ5IC0xOTcgLTExNCAtOTEgLTI4OCAtMjI4IC0zODUgLTMwNSAtOTcgLTc3IC0yNTkgLTIwNSAtMzYwIC0yODUKLTEwMCAtODAgLTIwMCAtMTU4IC0yMjEgLTE3NSAtMjEgLTE2IC0xMjcgLTEwMCAtMjM1IC0xODUgLTIyNyAtMTc5IC02OTIKLTU0NCAtODQxIC02NjEgLTU2IC00MyAtMTA5IC03OSAtMTE3IC03OSAtMjIgMCAtMjQgNDI1MSAtMSA0NTIwIDMwIDM2OSA5Mgo2NDcgMjEyIDk0NSAxNDkgMzc0IDMzNCA2NTcgNjEyIDkzNiAyMzMgMjMzIDQwNSAzNTcgNzAyIDUwNSAxMTEgNTYgMzA5IDEzNgozNzkgMTU0IDE5IDQgODUgMjIgMTQ1IDM4IDE4MSA0OSAzNTUgNzQgNjQ1IDk2IDI1IDEgNjgyIDIgMTQ2MCAxIDEyNzEgLTIKMTQyMyAtMyAxNDk1IC0xOHogbS0zMDcxIC02OTIyIGMyMTcgLTU1IDQxMSAtMTkwIDUzMSAtMzcwIDM4IC01NyAyNDggLTM1OQoyOTAgLTQxNyAxMSAtMTYgNjkgLTk5IDEyOSAtMTg1IDYxIC04NyAxNjcgLTIzOSAyMzYgLTMzOCAxNjEgLTIyOSAzODEgLTU0NAo1MjggLTc1NSA2NCAtOTEgMTk3IC0yODIgMjk3IC00MjUgMTAwIC0xNDMgMjE3IC0zMTIgMjYwIC0zNzUgNDQgLTYzIDEyOQotMTg1IDE4OSAtMjcxIDEzNiAtMTkyIDMxMCAtNDQwIDQ2NCAtNjYxIDY0IC05MiAxNTUgLTIyMiAyMDIgLTI4OSA0NyAtNjYgOTYKLTEzNyAxMDkgLTE1OCAxMyAtMjAgMjcgLTM4IDMxIC00MSA0IC0zIDE1IC0xOCAyNCAtMzUgOSAtMTYgMzIgLTUwIDUwIC03NQo4MiAtMTA5IDY5NyAtOTk4IDgxMCAtMTE3MCA0OCAtNzQgMTAwIC0xNTMgMTE1IC0xNzUgMTUgLTIyIDUyIC04MyA4MiAtMTM1CjI5IC01MiA2MiAtMTA4IDcxIC0xMjUgMzUgLTU5IDExNCAtMjIxIDE0MiAtMjkwIDE2IC0zOCAzMiAtNzkgMzcgLTkwIDE1IC0zNwo1NyAtMTc5IDY3IC0yMzAgNiAtMjcgMTYgLTc3IDIzIC0xMTAgMTYgLTc4IDE2IC0zMzMgMCAtNDEwIC0zNCAtMTY2IC01MwotMjIyIC0xMTMgLTM0MiAtODEgLTE2MyAtMjI3IC0zMjQgLTM5MyAtNDM0IC05MiAtNjEgLTI3MCAtMTQ0IC0zNzAgLTE3MwotMTA3IC0zMSAtMjc5IC02MiAtMzkwIC03MCAtMTQ1IC0xMSAtMzIwMiAtMTYgLTMzNjAgLTUgLTMxNyAyMCAtNTQxIDYyIC04MDAKMTQ3IC0yNzggOTEgLTU2NiAyNDggLTgwNSA0MzggLTEwNSA4NCAtMzIxIDI5OSAtMzgxIDM3OSAtMjQgMzMgLTQ2IDYyIC00OQo2NSAtMTkgMTcgLTEzOSAxOTQgLTE5MCAyNzkgLTE5OCAzMzQgLTMxOCA2ODUgLTM4MCAxMTE5IC00MiAyOTMgLTQyIDMwNCAtNDcKMjEyMCBsLTQgMTc2MyAyMSA1NyBjMTIgMzEgMzggOTAgNTggMTMxIDQ4IDk2IDM0IDgzIDgwNyA2OTYgMTEwIDg3IDI0NyAxOTYKMzA1IDI0MiA1OCA0NSAxODYgMTQ3IDI4NSAyMjYgOTkgNzggMjM5IDE5MCAzMTAgMjQ4IDE3NiAxNDIgMjcxIDE5NCA0MzggMjM4CjkyIDI1IDI4MiAyOCAzNzEgNnoiLz4KPC9nPgo8L3N2Zz4K") center/contain no-repeat;mask:url("data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBzdGFuZGFsb25lPSJubyI/Pgo8IURPQ1RZUEUgc3ZnIFBVQkxJQyAiLS8vVzNDLy9EVEQgU1ZHIDIwMDEwOTA0Ly9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9UUi8yMDAxL1JFQy1TVkctMjAwMTA5MDQvRFREL3N2ZzEwLmR0ZCI+CjxzdmcgdmVyc2lvbj0iMS4wIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciCiB3aWR0aD0iMjAwMC4wMDAwMDBwdCIgaGVpZ2h0PSIyMDAwLjAwMDAwMHB0IiB2aWV3Qm94PSI5MCA5MCAxODIwIDE4MjAiCiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJ4TWlkWU1pZCBtZWV0Ij4KCjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDAuMDAwMDAwLDIwMDAuMDAwMDAwKSBzY2FsZSgwLjEwMDAwMCwtMC4xMDAwMDApIgpmaWxsPSIjMDAwMDAwIiBzdHJva2U9Im5vbmUiPgo8cGF0aCBkPSJNODI0NSAxODkzOSBjLTMxOTYgLTYgLTM0MTAgLTkgLTM3MTAgLTM4IC0yMTEgLTIxIC00NzQgLTY3IC02NDUKLTExMyAtNDEgLTExIC04OCAtMjMgLTEwNSAtMjggLTcwIC0xOCAtMzA4IC0xMDEgLTQwMCAtMTQxIC0yMDIgLTg2IC00NzUKLTIzNSAtNjI1IC0zNDAgLTMwIC0yMiAtODEgLTU3IC0xMTIgLTc5IC0xNjQgLTExNSAtMzk0IC0zMjcgLTU1MiAtNTEwIC0zMjMKLTM3MiAtNTYwIC04MDcgLTcxMyAtMTMxMCAtNTEgLTE2NyAtNjQgLTIyNSAtOTggLTQyMCAtMzIgLTE4MiAtNDIgLTI3MSAtNjAKLTU0NSAtMTIgLTE4NiAtMTQgLTk3OSAtMTQgLTUxNTAgLTEgLTQ3NzQgMSAtNTIwNiAyOSAtNTQ2MCAzNiAtMzI3IDYzIC00NzAKMTMwIC03MTAgNjMgLTIyMiA3NCAtMjU0IDEzMSAtMzgyIDExIC0yNCAxOSAtNDUgMTkgLTQ4IDAgLTE0IDEwOCAtMjM4IDE1NwotMzI1IDE3MyAtMzA3IDM0OSAtNTM3IDU4OSAtNzcxIDE3NSAtMTcwIDI4NyAtMjYxIDQ3MyAtMzgzIDU0NCAtMzYwIDEwNTkKLTUzNSAxNzUxIC01OTggMjEyIC0xOSAxMDc3NiAtMTkgMTA5NTUgMCA1NjAgNjAgOTI3IDE1NyAxMzE1IDM0OSA2NDAgMzE2CjExMzQgNzcyIDE0OTIgMTM3OCA1MCA4MyAxMzcgMjYxIDE4OCAzODAgMjMgNTUgNDYgMTA5IDUxIDEyMCAyMyA1MyA5OSAzMDIKMTIyIDQwMCA1NCAyMzEgNzggMzkzIDEwOSA3MzAgMTkgMjA3IDE5IDEwMzIzIDAgMTA1MzUgLTQ4IDUyOCAtOTYgNzY5IC0yMzIKMTE0MyAtODEgMjI1IC0yMjUgNTEwIC0zNjIgNzE3IC0zNzYgNTY4IC04OTIgMTAwNSAtMTUxOCAxMjgzIC0zMzQgMTQ5IC02ODAKMjQ0IC0xMDQwIDI4NiAtNTIgNiAtMTMzIDE2IC0xODAgMjMgLTEwNyAxNCAtMjYxMiAxNyAtNzE0NSA3eiBtNjg3MCAtMTE0MwpjMzkyIC02MSA2MzQgLTEzNSA5MTMgLTI4MiAyNzUgLTE0NCA0NDYgLTI2NyA2NjAgLTQ3NiA0NjAgLTQ0OCA3MzIgLTk5NyA4MjYKLTE2NjMgNDIgLTMwMiA0MSAtMTYwIDQxIC01MTMwIDAgLTQ0NDIgLTEgLTQ3NjEgLTE3IC00OTIwIC0xNiAtMTUzIC0zNSAtMjc4Ci02OSAtNDYwIC0xMiAtNjIgLTgyIC0zMTggLTk5IC0zNTggLTUgLTEyIC0yNyAtNjkgLTUwIC0xMjYgLTE1OCAtNDAxIC00MjAKLTc3MCAtNzQwIC0xMDQ1IC00NDQgLTM4MSAtOTQ2IC01OTQgLTE1NTAgLTY1NyAtMzMyIC0zNSAtNzA3IDEwIC0xMDA4IDEyMQotMjczIDEwMCAtNjEzIDI5OCAtODI3IDQ4MCAtMzcxIDMxNyAtNjUxIDYyNSAtMTE1NiAxMjcxIC0xODggMjQxIC03NDYgOTg3Ci04MjkgMTEwOSAtMzAgNDQgLTk2IDEzNSAtMjMxIDMxNSAtNTcgNzcgLTEzMyAxODEgLTE2OSAyMzIgLTc3IDEwOSAtMjY1IDM2NgotNDAwIDU0OCAtNTMgNzIgLTExMiAxNTMgLTEzMCAxODAgLTE5IDI4IC03MyAxMDIgLTEyMCAxNjUgLTQ3IDYzIC0xMTkgMTYyCi0xNjAgMjE5IC00MSA1NyAtMTIyIDE2OCAtMTgwIDI0NiAtNTggNzkgLTE3MCAyMzIgLTI1MCAzNDEgLTgwIDEwOCAtMTcwIDIzMQotMjAxIDI3MyAtMTUwIDIwNCAtMjA3IDI4MyAtMjQ0IDMzNSAtNjggOTcgLTE0NCAxOTkgLTE3MyAyMzYgLTE2IDE5IC04NiAxMTUKLTE1OCAyMTMgLTE4MCAyNDggLTI5MSAzOTkgLTM4OSA1MjcgLTE5IDI1IC05NCAxMjYgLTE2NiAyMjUgLTMzOSA0NjEgLTczMwo5NzQgLTEwNDQgMTM2MCAtMTEyIDEzOSAtMjc1IDM1MSAtMzEyIDQwNSAtMzQgNTAgLTkzIDE3MyAtMTE3IDI0NCAtNTggMTY5Ci02MyAzODAgLTE0IDU1MSAxNSA1MSA3MiAxNjcgMTExIDIyNSA2OCAxMDAgMTkzIDIzMSAyODcgMzAwIDI2IDE5IDMyNiAyNTMKNjY2IDUyMCAzNDAgMjY3IDY1MCA1MDkgNjg5IDUzOSAxMDEgNzcgMTMwIDk5IDIwNSAxNjEgMzggMzAgMTIzIDk4IDE5MSAxNTAKNjcgNTIgMTI3IDEwMCAxMzMgMTA1IDYgNiA1NCA0NCAxMDYgODUgNTIgNDEgMTUyIDEyMCAyMjEgMTc1IDExNCA5MSAzODggMzA2CjQ0OSAzNTQgMTQgMTEgMTUxIDEyMCAzMDUgMjQyIDE1NCAxMjMgMzU5IDI4NSA0NTUgMzYyIDMxMyAyNDggMTIwNyA5NzMgMTIzMAo5OTcgMyAzIDI4IDIzIDU1IDQ1IDI4IDIyIDU5IDQ4IDcwIDU4IDExIDEwIDc2IDY0IDE0NCAxMjAgNjggNTYgMTY3IDEzOCAyMjAKMTgxIDQ4OSA0MDMgOTA1IDY0NyAxMzUxIDc5MiAxNjggNTUgNDg1IDExNyA2NTAgMTI4IDE0NyA5IDcyOSAtMyA4MjUgLTE4egptLTcwNzAgLTQ5IGMxODkgLTM5IDI3NCAtNjcgNDEyIC0xMzMgMjA0IC0xMDAgNDM3IC0zMzEgNTI1IC01MjQgNzIgLTE1OCA4OAotMjA3IDExMyAtMzYzIDU4IC0zNTUgLTY4IC03NDYgLTM1NCAtMTEwMiAtMTE3IC0xNDcgLTMwNyAtMzE4IC01OTUgLTUzOCAtNTIKLTQwIC0yMTUgLTE2NiAtMzYyIC0yODIgLTE0NyAtMTE1IC0zMDAgLTIzNSAtMzM5IC0yNjUgLTcyIC01NSAtMjM1IC0xODMKLTM1MSAtMjc1IC0zNCAtMjcgLTkxIC03MiAtMTI2IC0xMDAgLTM1IC0yNyAtMTAzIC04MSAtMTUzIC0xMjEgLTEzNCAtMTA2Ci02OTIgLTU0NSAtNzMwIC01NzQgLTE4IC0xNCAtMTM1IC0xMDYgLTI2MCAtMjA1IC0xMjUgLTk5IC0yNTMgLTIwMCAtMjg1Ci0yMjUgLTY1IC01MSAtMjg4IC0yMjcgLTUzMCAtNDIwIC05MSAtNzIgLTE4NCAtMTQ2IC0yMDYgLTE2MyAtMjMgLTE4IC0xMzUKLTEwNiAtMjQ5IC0xOTcgLTExNCAtOTEgLTI4OCAtMjI4IC0zODUgLTMwNSAtOTcgLTc3IC0yNTkgLTIwNSAtMzYwIC0yODUKLTEwMCAtODAgLTIwMCAtMTU4IC0yMjEgLTE3NSAtMjEgLTE2IC0xMjcgLTEwMCAtMjM1IC0xODUgLTIyNyAtMTc5IC02OTIKLTU0NCAtODQxIC02NjEgLTU2IC00MyAtMTA5IC03OSAtMTE3IC03OSAtMjIgMCAtMjQgNDI1MSAtMSA0NTIwIDMwIDM2OSA5Mgo2NDcgMjEyIDk0NSAxNDkgMzc0IDMzNCA2NTcgNjEyIDkzNiAyMzMgMjMzIDQwNSAzNTcgNzAyIDUwNSAxMTEgNTYgMzA5IDEzNgozNzkgMTU0IDE5IDQgODUgMjIgMTQ1IDM4IDE4MSA0OSAzNTUgNzQgNjQ1IDk2IDI1IDEgNjgyIDIgMTQ2MCAxIDEyNzEgLTIKMTQyMyAtMyAxNDk1IC0xOHogbS0zMDcxIC02OTIyIGMyMTcgLTU1IDQxMSAtMTkwIDUzMSAtMzcwIDM4IC01NyAyNDggLTM1OQoyOTAgLTQxNyAxMSAtMTYgNjkgLTk5IDEyOSAtMTg1IDYxIC04NyAxNjcgLTIzOSAyMzYgLTMzOCAxNjEgLTIyOSAzODEgLTU0NAo1MjggLTc1NSA2NCAtOTEgMTk3IC0yODIgMjk3IC00MjUgMTAwIC0xNDMgMjE3IC0zMTIgMjYwIC0zNzUgNDQgLTYzIDEyOQotMTg1IDE4OSAtMjcxIDEzNiAtMTkyIDMxMCAtNDQwIDQ2NCAtNjYxIDY0IC05MiAxNTUgLTIyMiAyMDIgLTI4OSA0NyAtNjYgOTYKLTEzNyAxMDkgLTE1OCAxMyAtMjAgMjcgLTM4IDMxIC00MSA0IC0zIDE1IC0xOCAyNCAtMzUgOSAtMTYgMzIgLTUwIDUwIC03NQo4MiAtMTA5IDY5NyAtOTk4IDgxMCAtMTE3MCA0OCAtNzQgMTAwIC0xNTMgMTE1IC0xNzUgMTUgLTIyIDUyIC04MyA4MiAtMTM1CjI5IC01MiA2MiAtMTA4IDcxIC0xMjUgMzUgLTU5IDExNCAtMjIxIDE0MiAtMjkwIDE2IC0zOCAzMiAtNzkgMzcgLTkwIDE1IC0zNwo1NyAtMTc5IDY3IC0yMzAgNiAtMjcgMTYgLTc3IDIzIC0xMTAgMTYgLTc4IDE2IC0zMzMgMCAtNDEwIC0zNCAtMTY2IC01MwotMjIyIC0xMTMgLTM0MiAtODEgLTE2MyAtMjI3IC0zMjQgLTM5MyAtNDM0IC05MiAtNjEgLTI3MCAtMTQ0IC0zNzAgLTE3MwotMTA3IC0zMSAtMjc5IC02MiAtMzkwIC03MCAtMTQ1IC0xMSAtMzIwMiAtMTYgLTMzNjAgLTUgLTMxNyAyMCAtNTQxIDYyIC04MDAKMTQ3IC0yNzggOTEgLTU2NiAyNDggLTgwNSA0MzggLTEwNSA4NCAtMzIxIDI5OSAtMzgxIDM3OSAtMjQgMzMgLTQ2IDYyIC00OQo2NSAtMTkgMTcgLTEzOSAxOTQgLTE5MCAyNzkgLTE5OCAzMzQgLTMxOCA2ODUgLTM4MCAxMTE5IC00MiAyOTMgLTQyIDMwNCAtNDcKMjEyMCBsLTQgMTc2MyAyMSA1NyBjMTIgMzEgMzggOTAgNTggMTMxIDQ4IDk2IDM0IDgzIDgwNyA2OTYgMTEwIDg3IDI0NyAxOTYKMzA1IDI0MiA1OCA0NSAxODYgMTQ3IDI4NSAyMjYgOTkgNzggMjM5IDE5MCAzMTAgMjQ4IDE3NiAxNDIgMjcxIDE5NCA0MzggMjM4CjkyIDI1IDI4MiAyOCAzNzEgNnoiLz4KPC9nPgo8L3N2Zz4K") center/contain no-repeat}
+.brand small{font:600 12px var(--mono);color:var(--lav)}
+.links{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mut);font-size:14px;padding:10px 12px;border-radius:10px}
+.links a:hover{color:var(--ink);background:var(--g2)}
+nav .btn{min-height:40px;padding:0 16px;font-size:14px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,4vw,56px);align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:40px}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:5px 14px 5px 5px;border-radius:99px;font-size:13px;color:var(--mut);border:1px solid var(--line);background:var(--g2)}
+.pill b{font:700 11px var(--mono);letter-spacing:.08em;color:var(--on);background:var(--mint);padding:3px 9px;border-radius:99px}
+.hero h1{margin:22px 0 20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 22px}
+.checks{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0;margin:0;list-style:none;color:var(--mut);font-size:14px}
+.checks li::before{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;margin-right:8px;border-radius:50%;font-size:10px;color:var(--mint);background:light-dark(rgba(15,138,95,.12),rgba(116,232,176,.14));border:1px solid light-dark(rgba(15,138,95,.3),rgba(116,232,176,.3))}
+.stage{position:relative;perspective:1400px;min-height:470px}
+.win{position:relative;padding:14px;transform:rotateX(var(--tilt,10deg)) rotateY(-8deg) translateY(var(--py,0));transform-style:preserve-3d;transition:transform .1s linear}
+.dots{display:flex;gap:6px;margin:2px 4px 12px}.dots i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.dots span{margin-left:auto;font:12px var(--mono);color:var(--mut)}
+.app{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px}
+.side{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--mut);padding:6px 4px}
+.side b{font:700 10px var(--mono);letter-spacing:.12em;margin:6px 0 4px 8px}
+.side a{padding:7px 9px;border-radius:9px;text-decoration:none}
+.side a.act{color:var(--ink);background:linear-gradient(90deg,light-dark(rgba(109,74,232,.2),rgba(185,166,255,.25)),transparent);border-left:2px solid var(--lav)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.k{padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--g2)}
+.k small,.lbl{display:block;font:700 9px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.k strong{font:700 clamp(15px,1.6vw,20px) var(--mono);white-space:nowrap}
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.t{padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--g2);font-size:11px}
+.t header{display:flex;align-items:center;gap:7px;font-weight:600;font-size:12px;margin-bottom:8px}
+.ic{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;border:1px solid var(--line);background:var(--g1);flex:none}
+.ic img{width:13px;height:13px}
+.gpt{width:13px;height:13px;background:var(--cx);-webkit-mask:url("data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5PcGVuQUk8L3RpdGxlPjxwYXRoIGQ9Ik05LjIwNSA4LjY1OHYtMi4yNmMwLS4xOS4wNzItLjMzMy4yMzgtLjQyOGw0LjU0My0yLjYxNmMuNjE5LS4zNTcgMS4zNTYtLjUyMyAyLjExNy0uNTIzIDIuODU0IDAgNC42NjIgMi4yMTIgNC42NjIgNC41NjYgMCAuMTY3IDAgLjM1Ny0uMDI0LjU0N2wtNC43MS0yLjc1OWEuNzk3Ljc5NyAwIDAwLS44NTYgMGwtNS45NyAzLjQ3M3ptMTAuNjA5IDguOFYxMi4wNmMwLS4zMzMtLjE0My0uNTctLjQyOS0uNzM3bC01Ljk3LTMuNDczIDEuOTUtMS4xMThhLjQzMy40MzMgMCAwMS40NzYgMGw0LjU0MyAyLjYxN2MxLjMwOS43NiAyLjE4OSAyLjM3OCAyLjE4OSAzLjk0OCAwIDEuODA4LTEuMDcgMy40NzMtMi43NiA0LjE2M3pNNy44MDIgMTIuNzAzbC0xLjk1LTEuMTQyYy0uMTY3LS4wOTUtLjIzOS0uMjM4LS4yMzktLjQyOFY1Ljg5OWMwLTIuNTQ1IDEuOTUtNC40NzIgNC41OTEtNC40NzIgMSAwIDEuOTI3LjMzMyAyLjcxMi45MjhMOC4yMyA1LjA2N2MtLjI4NS4xNjYtLjQyOC40MDQtLjQyOC43Mzd2Ni44OTh6TTEyIDE1LjEyOGwtMi43OTUtMS41N3YtMy4zM0wxMiA4LjY1OGwyLjc5NSAxLjU3djMuMzNMMTIgMTUuMTI4em0xLjc5NiA3LjIzYy0xIDAtMS45MjctLjMzMi0yLjcxMi0uOTI3bDQuNjg2LTIuNzEyYy4yODUtLjE2Ni40MjgtLjQwNC40MjgtLjczN3YtNi44OThsMS45NzQgMS4xNDJjLjE2Ny4wOTUuMjM4LjIzOC4yMzguNDI4djUuMjMzYzAgMi41NDUtMS45NzQgNC40NzItNC42MTQgNC40NzJ6bS01LjYzNy01LjMwM2wtNC41NDQtMi42MTdjLTEuMzA4LS43NjEtMi4xODgtMi4zNzgtMi4xODgtMy45NDhBNC40ODIgNC40ODIgMCAwMTQuMjEgNi4zMjd2NS40MjNjMCAuMzMzLjE0My41NzEuNDI4LjczOGw1Ljk0NyAzLjQ0OS0xLjk1IDEuMTE4YS40MzIuNDMyIDAgMDEtLjQ3NiAwem0tLjI2MiAzLjljLTIuNjg4IDAtNC42NjItMi4wMjEtNC42NjItNC41MTkgMC0uMTkuMDI0LS4zOC4wNDctLjU3bDQuNjg2IDIuNzFjLjI4Ni4xNjcuNTcxLjE2Ny44NTYgMGw1Ljk3LTMuNDQ4djIuMjZjMCAuMTktLjA3LjMzMy0uMjM3LjQyOGwtNC41NDMgMi42MTZjLS42MTkuMzU3LTEuMzU2LjUyMy0yLjExNy41MjN6bTUuODk5IDIuODNhNS45NDcgNS45NDcgMCAwMDUuODI3LTQuNzU2QzIyLjI4NyAxOC4zMzkgMjQgMTUuODQgMjQgMTMuMjk2YzAtMS42NjUtLjcxMy0zLjI4Mi0xLjk5OC00LjQ0OC4xMTktLjUuMTktLjk5OS4xOS0xLjQ5OCAwLTMuNDAxLTIuNzU5LTUuOTQ3LTUuOTQ2LTUuOTQ3LS42NDIgMC0xLjI2LjA5NS0xLjg4LjMxQTUuOTYyIDUuOTYyIDAgMDAxMC4yMDUgMGE1Ljk0NyA1Ljk0NyAwIDAwLTUuODI3IDQuNzU3QzEuNzEzIDUuNDQ3IDAgNy45NDUgMCAxMC40OWMwIDEuNjY2LjcxMyAzLjI4MyAxLjk5OCA0LjQ0OC0uMTE5LjUtLjE5IDEtLjE5IDEuNDk5IDAgMy40MDEgMi43NTkgNS45NDYgNS45NDYgNS45NDYuNjQyIDAgMS4yNi0uMDk1IDEuODgtLjMwOWE1Ljk2IDUuOTYgMCAwMDQuMTYyIDEuNzEzeiI+PC9wYXRoPjwvc3ZnPgo=") center/contain no-repeat;mask:url("data:image/svg+xml;base64,PHN2ZyBmaWxsPSJjdXJyZW50Q29sb3IiIGZpbGwtcnVsZT0iZXZlbm9kZCIgaGVpZ2h0PSIxZW0iIHN0eWxlPSJmbGV4Om5vbmU7bGluZS1oZWlnaHQ6MSIgdmlld0JveD0iMCAwIDI0IDI0IiB3aWR0aD0iMWVtIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjx0aXRsZT5PcGVuQUk8L3RpdGxlPjxwYXRoIGQ9Ik05LjIwNSA4LjY1OHYtMi4yNmMwLS4xOS4wNzItLjMzMy4yMzgtLjQyOGw0LjU0My0yLjYxNmMuNjE5LS4zNTcgMS4zNTYtLjUyMyAyLjExNy0uNTIzIDIuODU0IDAgNC42NjIgMi4yMTIgNC42NjIgNC41NjYgMCAuMTY3IDAgLjM1Ny0uMDI0LjU0N2wtNC43MS0yLjc1OWEuNzk3Ljc5NyAwIDAwLS44NTYgMGwtNS45NyAzLjQ3M3ptMTAuNjA5IDguOFYxMi4wNmMwLS4zMzMtLjE0My0uNTctLjQyOS0uNzM3bC01Ljk3LTMuNDczIDEuOTUtMS4xMThhLjQzMy40MzMgMCAwMS40NzYgMGw0LjU0MyAyLjYxN2MxLjMwOS43NiAyLjE4OSAyLjM3OCAyLjE4OSAzLjk0OCAwIDEuODA4LTEuMDcgMy40NzMtMi43NiA0LjE2M3pNNy44MDIgMTIuNzAzbC0xLjk1LTEuMTQyYy0uMTY3LS4wOTUtLjIzOS0uMjM4LS4yMzktLjQyOFY1Ljg5OWMwLTIuNTQ1IDEuOTUtNC40NzIgNC41OTEtNC40NzIgMSAwIDEuOTI3LjMzMyAyLjcxMi45MjhMOC4yMyA1LjA2N2MtLjI4NS4xNjYtLjQyOC40MDQtLjQyOC43Mzd2Ni44OTh6TTEyIDE1LjEyOGwtMi43OTUtMS41N3YtMy4zM0wxMiA4LjY1OGwyLjc5NSAxLjU3djMuMzNMMTIgMTUuMTI4em0xLjc5NiA3LjIzYy0xIDAtMS45MjctLjMzMi0yLjcxMi0uOTI3bDQuNjg2LTIuNzEyYy4yODUtLjE2Ni40MjgtLjQwNC40MjgtLjczN3YtNi44OThsMS45NzQgMS4xNDJjLjE2Ny4wOTUuMjM4LjIzOC4yMzguNDI4djUuMjMzYzAgMi41NDUtMS45NzQgNC40NzItNC42MTQgNC40NzJ6bS01LjYzNy01LjMwM2wtNC41NDQtMi42MTdjLTEuMzA4LS43NjEtMi4xODgtMi4zNzgtMi4xODgtMy45NDhBNC40ODIgNC40ODIgMCAwMTQuMjEgNi4zMjd2NS40MjNjMCAuMzMzLjE0My41NzEuNDI4LjczOGw1Ljk0NyAzLjQ0OS0xLjk1IDEuMTE4YS40MzIuNDMyIDAgMDEtLjQ3NiAwem0tLjI2MiAzLjljLTIuNjg4IDAtNC42NjItMi4wMjEtNC42NjItNC41MTkgMC0uMTkuMDI0LS4zOC4wNDctLjU3bDQuNjg2IDIuNzFjLjI4Ni4xNjcuNTcxLjE2Ny44NTYgMGw1Ljk3LTMuNDQ4djIuMjZjMCAuMTktLjA3LjMzMy0uMjM3LjQyOGwtNC41NDMgMi42MTZjLS42MTkuMzU3LTEuMzU2LjUyMy0yLjExNy41MjN6bTUuODk5IDIuODNhNS45NDcgNS45NDcgMCAwMDUuODI3LTQuNzU2QzIyLjI4NyAxOC4zMzkgMjQgMTUuODQgMjQgMTMuMjk2YzAtMS42NjUtLjcxMy0zLjI4Mi0xLjk5OC00LjQ0OC4xMTktLjUuMTktLjk5OS4xOS0xLjQ5OCAwLTMuNDAxLTIuNzU5LTUuOTQ3LTUuOTQ2LTUuOTQ3LS42NDIgMC0xLjI2LjA5NS0xLjg4LjMxQTUuOTYyIDUuOTYyIDAgMDAxMC4yMDUgMGE1Ljk0NyA1Ljk0NyAwIDAwLTUuODI3IDQuNzU3QzEuNzEzIDUuNDQ3IDAgNy45NDUgMCAxMC40OWMwIDEuNjY2LjcxMyAzLjI4MyAxLjk5OCA0LjQ0OC0uMTE5LjUtLjE5IDEtLjE5IDEuNDk5IDAgMy40MDEgMi43NTkgNS45NDYgNS45NDYgNS45NDYuNjQyIDAgMS4yNi0uMDk1IDEuODgtLjMwOWE1Ljk2IDUuOTYgMCAwMDQuMTYyIDEuNzEzeiI+PC9wYXRoPjwvc3ZnPgo=") center/contain no-repeat}
+.bar{height:5px;border-radius:5px;background:light-dark(rgba(21,18,46,.1),rgba(255,255,255,.1));overflow:hidden;margin:4px 0 7px}
+.bar i{display:block;height:100%;width:var(--w);border-radius:inherit;background:var(--c,var(--lav));transform-origin:0;transform:scaleX(0);transition:transform 1.2s cubic-bezier(.2,.8,.2,1) .3s}
+.in .bar i,.bar.in i{transform:scaleX(1)}
+.row{display:flex;justify-content:space-between;gap:8px;color:var(--mut)}.row b{font-family:var(--mono);color:var(--ink);white-space:nowrap}
+.chart{display:flex;align-items:flex-end;gap:6px;height:74px;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--g2)}
+.chart i{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(var(--cx) 0 var(--a,40%),var(--cc) 0);height:var(--h);transform-origin:bottom;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.in .chart i{transform:scaleY(1)}
+.chart i:nth-child(n){transition-delay:calc(var(--n)*70ms + .4s)}
+.rail{position:absolute;right:-14px;top:70px;display:flex;flex-direction:column;gap:12px;padding:12px 9px;border-radius:22px;transform:translateY(var(--py2,0))}
+.ring{--p:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),light-dark(rgba(21,18,46,.1),rgba(255,255,255,.1)) 0);}
+.ring::before{content:"";position:absolute;width:38px;height:38px;border-radius:50%;background:light-dark(#f4f3fd,#14122a)}
+.ring{position:relative}.ring>*{position:relative}
+.rail figcaption{font:700 10px var(--mono);text-align:center;margin-top:3px}
+.toast{position:absolute;left:-18px;top:-6px;display:flex;align-items:center;gap:12px;padding:11px 16px 11px 11px;border-radius:16px;transform:translateY(var(--py3,0));font-size:13px}
+.toast .ok{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--mint);color:var(--on);font-weight:800}
+.toast small{display:block;color:var(--mut);font-size:11px}
+.note{font-size:12px;color:var(--mut);margin-top:14px;text-align:right}
+/* faixa de ferramentas */
+.works{display:flex;flex-wrap:wrap;align-items:center;gap:14px 34px;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--mut);font-size:14px}
+.works span{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;font-size:17px}
+.works .ic{width:30px;height:30px;border-radius:9px}.works .ic img,.works .gpt{width:17px;height:17px}
+/* recursos */
+.head{display:flex;flex-direction:column;gap:16px;max-width:760px;margin-bottom:44px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{padding:26px;display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
+.card:hover{transform:translateY(-4px);border-color:var(--hi)}
+.card p{color:var(--mut);font-size:15px}
+.num{font:600 12px var(--mono);color:var(--lav)}
+.card.wide{grid-column:span 2;flex-direction:row;align-items:center;gap:28px}
+.card.wide>div{flex:1}
+/* história com painel fixo */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,5vw,72px)}
+.steps{display:flex;flex-direction:column}
+.step{min-height:70vh;display:flex;flex-direction:column;justify-content:center;gap:14px;opacity:.28;transition:opacity .5s}
+.step.act{opacity:1}
+.step p{color:var(--mut);max-width:46ch}
+.step .num{font-size:13px}
+.pin{position:sticky;top:110px;height:min(470px,70vh);align-self:start;margin-top:15vh}
+.scene{position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:center;gap:12px;opacity:0;transform:translateY(24px) scale(.97);filter:blur(8px);transition:opacity .6s,transform .6s,filter .6s;pointer-events:none}
+.scene.act{opacity:1;transform:none;filter:none}
+.term{font:13px/1.9 var(--mono);color:var(--mut)}
+.term b{color:var(--mint);font-weight:600}.term i{color:var(--ink);font-style:normal}
+.big-rings{display:flex;gap:28px;justify-content:center;flex-wrap:wrap}
+.big-rings .ring{width:130px;height:130px}.big-rings .ring::before{width:110px;height:110px}
+.big-rings .ring strong{font:700 26px var(--mono)}
+.big-rings figure{margin:0;text-align:center}.big-rings figcaption{margin-top:10px;color:var(--mut);font-size:13px}
+.edge{display:flex;align-items:center;justify-content:flex-end;gap:16px;height:100%}
+.edge .rail{position:static;transform:none}
+.edge .panel{width:min(260px,60%);padding:16px;font-size:12px}
+/* tokens vs cotas */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.split .card{padding:30px}
+.counter{font:700 clamp(36px,5vw,56px)/1 var(--mono);white-space:nowrap}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin-top:6px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;font:11px var(--mono);color:var(--mut)}
+.week i{width:100%;max-width:38px;border-radius:6px 6px 3px 3px;height:var(--h);background:linear-gradient(var(--cx) 0 35%,var(--cc) 0);transform-origin:bottom;transform:scaleY(0);transition:transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--n)*80ms)}
+.week .today i{box-shadow:0 0 24px -2px var(--lav)}.week .today{color:var(--lav);font-weight:700}
+.in .week i{transform:scaleY(1)}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin-top:8px}
+.qrow .bar{grid-column:1/-1;height:8px;margin:0}
+.qrow small{grid-column:1/-1;color:var(--mut);font-size:13px}
+.unav{display:flex;justify-content:space-between;padding:12px 14px;border-radius:12px;border:1px dashed var(--hi);color:var(--mut);font-size:14px;margin-top:8px}
+.unav b{font-family:var(--mono);color:var(--ink)}
+/* privacidade */
+.priv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,64px);align-items:start}
+.list{display:grid;gap:12px}
+.list .glass{padding:20px 22px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 16px}
+.list .glass .ic{width:40px;height:40px;grid-row:span 2;border-radius:12px;font:700 15px var(--mono);color:var(--lav)}
+.list p{color:var(--mut);font-size:15px}
+/* download */
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dl .card{padding:24px}
+.badge{align-self:flex-start;font:700 10px var(--mono);letter-spacing:.1em;padding:4px 10px;border-radius:99px;color:var(--mint);border:1px solid light-dark(rgba(15,138,95,.35),rgba(116,232,176,.35));background:light-dark(rgba(15,138,95,.08),rgba(116,232,176,.1))}
+.badge.off{color:var(--mut);border-color:var(--line);background:var(--g2)}
+.code{position:relative;margin-top:auto}
+pre{margin:0;padding:14px 14px 14px;padding-right:72px;border-radius:12px;border:1px solid var(--line);background:light-dark(rgba(21,18,46,.05),rgba(0,0,0,.35));font:12px/1.7 var(--mono);overflow-x:auto;white-space:pre}
+.copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--g1);color:var(--ink);font:600 12px Inter,sans-serif;cursor:pointer}
+.dl .card{gap:14px}.dl .card>p{margin-bottom:auto}
+.badges{display:flex;flex-wrap:wrap;gap:6px}.mine-badge{display:none;color:var(--lav);border-color:var(--hi);background:var(--g2)}
+.dl .card.mine{border-color:var(--lav);box-shadow:0 30px 70px -30px var(--lav)}.dl .card.mine .mine-badge{display:inline-block}
+.dlbtn{justify-content:space-between}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;transform:none}
+.soon{color:var(--mut);font-size:13px;margin-top:-6px}
+.build{border-top:1px solid var(--line);padding:4px 0 0;border-radius:0}
+.build summary{min-height:44px;font-size:14px;color:var(--mut)}
+.build p{font-size:13px;color:var(--mut);margin-bottom:10px}
+.build .code{margin-top:0}
+/* sessionKey */
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:start}
+.sksteps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.sksteps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px;padding:18px 20px;transition:border-color .4s,background .4s}
+.sksteps li.act{border-color:var(--lav)}
+.sksteps .ic{width:40px;height:40px;border-radius:12px;font:700 15px var(--mono);color:var(--lav)}
+.sksteps li.act .ic{background:linear-gradient(120deg,var(--lav),var(--blu));color:var(--on)}
+.sksteps p{color:var(--mut);font-size:15px;margin-top:4px}
+kbd{font:600 12px var(--mono);padding:2px 7px;border-radius:6px;border:1px solid var(--hi);background:var(--g1);color:var(--ink)}
+.skpin{position:sticky;top:100px;display:grid;gap:14px}
+.dev{padding:0;overflow:hidden;font:12px var(--mono)}
+.devbar{display:flex;align-items:center;gap:6px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.devbar i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.url{margin-left:10px;flex:1;padding:4px 12px;border-radius:8px;background:var(--g2);color:var(--mut);transition:box-shadow .4s}
+.url b{color:var(--ink);font-weight:600}
+.devtabs{display:flex;gap:2px;padding:6px 10px 0;border-bottom:1px solid var(--line);color:var(--mut);overflow:hidden;white-space:nowrap}
+.devtabs span{padding:8px 10px;border-bottom:2px solid transparent;transition:color .4s,border-color .4s,opacity .4s}
+.devbody{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:170px;transition:opacity .5s}
+.tree{list-style:none;margin:0;padding:10px 8px;border-right:1px solid var(--line);display:grid;align-content:start;gap:2px;color:var(--mut)}
+.tree li{padding:5px 8px;border-radius:6px;transition:background .4s,color .4s}.tree .site{padding-left:20px}
+.ctable>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px;padding:7px 12px;border-bottom:1px solid var(--line);color:var(--mut);transition:background .4s,color .4s}
+.ctable span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ctable .ch{color:var(--ink);font-weight:700;font-size:11px}
+.paste{display:grid;gap:10px;padding:14px;border-top:1px solid var(--line);transition:opacity .5s}
+.field{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--g2);color:var(--mut)}
+.field i{font-style:normal;color:var(--ink);opacity:0;transition:opacity .4s}
+.savebtn{justify-self:start;padding:7px 14px;border-radius:10px;font-weight:700;background:var(--g1);border:1px solid var(--line);transition:background .4s,color .4s}
+.dev[data-k="1"] .url{box-shadow:0 0 0 2px var(--lav)}
+.dev[data-k="1"] .devtabs,.dev[data-k="1"] .devbody{opacity:.25}
+.dev:is([data-k="1"],[data-k="2"],[data-k="3"],[data-k="4"],[data-k="5"]) .paste{opacity:.3}
+.dev[data-k="2"] .devtabs span{color:var(--ink)}
+.dev:is([data-k="3"],[data-k="4"],[data-k="5"],[data-k="6"]) .tab-app{color:var(--lav);border-color:var(--lav)}
+.dev:is([data-k="2"],[data-k="3"]) .devbody .ctable{opacity:.3}
+.dev:is([data-k="4"],[data-k="5"],[data-k="6"]) .cookies{color:var(--ink)}
+.dev:is([data-k="4"],[data-k="5"],[data-k="6"]) .site{background:var(--g1);color:var(--lav)}
+.dev:is([data-k="5"],[data-k="6"]) .key{background:light-dark(rgba(109,74,232,.15),rgba(185,166,255,.16));color:var(--ink)}
+.dev[data-k="5"] .key span:last-child{color:var(--lav)}
+.dev[data-k="6"] .field{border-color:var(--lav)}.dev[data-k="6"] .field i{opacity:1}
+.dev[data-k="6"] .savebtn{background:linear-gradient(120deg,var(--lav),var(--blu));color:var(--on)}
+.warn{font-size:14px;color:var(--mut);padding:14px 16px;border-radius:14px;border:1px dashed var(--hi)}
+.warn b{color:var(--ink)}
+/* perguntas */
+.faq{display:grid;gap:10px;max-width:860px}
+details{padding:0 22px;border-radius:16px}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:62px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 22px var(--mono);color:var(--lav);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--mut);padding:0 0 20px;max-width:70ch}
+.final{padding:clamp(36px,6vw,72px);text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px;overflow:hidden;position:relative}
+.final::before{content:"";position:absolute;inset:auto -20% -60% -20%;height:120%;background:radial-gradient(50% 50% at 50% 50%,var(--glow1),transparent 70%);z-index:-1}
+footer{padding:40px 0 60px;color:var(--mut);font-size:13px}
+.credit{color:var(--lav);font-weight:600;text-decoration:none;border-bottom:1px solid var(--hi)}.credit:hover{color:var(--ink)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;border-top:1px solid var(--line);padding-top:28px}
+/* revelação ao rolar */
+.rv{opacity:0;transform:translateY(34px);filter:blur(8px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s;transition-delay:calc(var(--d,0)*90ms)}
+.rv.in{opacity:1;transform:none;filter:none}
+@media(max-width:980px){.hero,.story,.priv,.sk{grid-template-columns:minmax(0,1fr)}.skpin{position:static;order:-1}.grid,.dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card.wide{grid-column:span 2}.links a:not(.keep){display:none}
+ .pin{top:68px;height:300px;margin-top:0;z-index:2;order:-1}.story{gap:0}.step{min-height:85vh;justify-content:flex-end;padding-bottom:10vh}.steps{margin-top:-30vh}
+ .scene{background:linear-gradient(160deg,light-dark(rgba(255,255,255,.92),rgba(20,18,40,.94)),light-dark(rgba(255,255,255,.85),rgba(12,10,26,.94)));border-radius:20px}}
+@media(max-width:640px){.grid,.dl,.split{grid-template-columns:minmax(0,1fr)}.card.wide{grid-column:auto;flex-direction:column;align-items:flex-start}
+ .app{grid-template-columns:minmax(0,1fr)}.side{display:none}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpis .k:last-child{display:none}
+ .tools{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.tools .t:last-child{display:none}
+ .rail{right:6px;top:auto;bottom:-24px;flex-direction:row}.stage{min-height:0;padding-bottom:40px}.toast{left:4px;top:-28px}
+ .devbody{grid-template-columns:minmax(0,1fr)}.tree{border-right:0;border-bottom:1px solid var(--line);grid-auto-flow:column;overflow:hidden}.tree .dim{display:none}
+ .big-rings .ring{width:104px;height:104px}.big-rings .ring::before{width:88px;height:88px}nav .btn{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none;filter:none}
+ .win,.rail,.toast{transform:none!important}.bar i,.chart i,.week i{transform:none}.scene{transition:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<nav id="nav"><div class="wrap">
+ <a class="brand" href="#topo"><span class="mark"></span>IA Monitor <small>Kliqo</small></a>
+ <div class="links"><a href="#recursos">Recursos</a><a href="#como-funciona">Como funciona</a><a href="#sessionkey">Conectar o Claude</a><a href="#privacidade">Privacidade</a><a href="#perguntas">Perguntas</a></div>
+ <a class="btn pri" href="#download">Baixar</a>
+</div></nav>
+
+<main id="topo">
+<section class="wrap hero">
+ <div>
+  <span class="pill rv"><b>NOVO</b> Cotas do Claude, Codex e Gemini lado a lado</span>
+  <h1 class="rv" style="--d:1">Todo o seu uso de IA, <em>em uma só tela.</em></h1>
+  <p class="lead rv" style="--d:2">O IA Monitor lê os registros que o Claude Code, o Codex e o Gemini CLI já gravam no seu computador e mostra tokens, cotas da assinatura e horários de renovação num painel e num widget sempre à mão.</p>
+  <div class="cta rv" style="--d:3"><a class="btn pri" id="hero-dl" href="#download">Baixar o app <span>→</span></a><a class="btn" href="#como-funciona">Ver como funciona</a></div>
+  <ul class="checks rv" style="--d:4"><li>Leitura local</li><li>Sem cadastro</li><li>macOS, Windows e Linux</li></ul>
+ </div>
+ <div class="stage rv" style="--d:2" id="stage">
+  <div class="win glass" id="win">
+   <div class="dots"><i></i><i></i><i></i><span>IA Monitor - Kliqo</span></div>
+   <div class="app">
+    <div class="side"><b>MONITOR</b><a class="act">01 Visão geral</a><a>02 Insights</a><a>03 Conversas</a><b style="margin-top:14px">CONFIGURAÇÃO</b><a>› Ferramentas</a><a>› Personalização</a></div>
+    <div>
+     <div class="kpis"><div class="k"><small>Tokens na semana</small><strong>271,3 mi</strong></div><div class="k"><small>Últimas 5 horas</small><strong>170,9 mi</strong></div><div class="k"><small>Pico da semana</small><strong>254,5 mi</strong></div></div>
+     <div class="tools">
+      <div class="t"><header><span class="ic"><img src="assets/claude.svg" alt=""></span>Claude Code</header><div class="row">Cota de 5 h<b>42%</b></div><div class="bar"><i style="--w:42%;--c:var(--cc)"></i></div><div class="row">Semanal<b>18%</b></div><div class="bar"><i style="--w:18%;--c:var(--cc)"></i></div></div>
+      <div class="t"><header><span class="ic"><span class="gpt"></span></span>Codex</header><div class="row">Cota de 5 h<b>80%</b></div><div class="bar"><i style="--w:80%;--c:var(--cx)"></i></div><div class="row">Semanal<b>20%</b></div><div class="bar"><i style="--w:20%;--c:var(--cx)"></i></div></div>
+      <div class="t"><header><span class="ic"><img src="assets/gemini.svg" alt=""></span>Gemini CLI</header><div class="row">Cota de 5 h<b>—</b></div><div class="row" style="margin-top:6px">Indisponível</div></div>
+     </div>
+     <div class="chart" aria-hidden="true"><i style="--h:8%;--n:0"></i><i style="--h:22%;--n:1;--a:10%"></i><i style="--h:96%;--n:2;--a:38%"></i><i style="--h:40%;--n:3;--a:55%"></i><i style="--h:5%;--n:4"></i><i style="--h:5%;--n:5"></i><i style="--h:5%;--n:6"></i></div>
+    </div>
+   </div>
+  </div>
+  <figure class="rail glass" id="rail" aria-hidden="true" style="margin:0">
+   <div><div class="ring" style="--c:var(--cc)" data-p="42"><img src="assets/claude.svg" alt="" width="18" height="18"></div><figcaption>42%</figcaption></div>
+   <div><div class="ring" style="--c:var(--cx)" data-p="80"><span class="gpt" style="width:18px;height:18px"></span></div><figcaption>80%</figcaption></div>
+   <div><div class="ring" style="--c:var(--gm)" data-p="0"><img src="assets/gemini.svg" alt="" width="18" height="18"></div><figcaption>—</figcaption></div>
+  </figure>
+  <div class="toast glass" id="toast"><span class="ok">↻</span><div><b>Cota de 5 horas renovada</b><small>Codex · renova às 01:01</small></div></div>
+  <p class="note">Dados ilustrativos</p>
+ </div>
+</section>
+
+<div class="wrap"><div class="works rv">Funciona com
+ <span><i class="ic"><img src="assets/claude.svg" alt=""></i>Claude Code</span>
+ <span><i class="ic"><span class="gpt"></span></i>Codex</span>
+ <span><i class="ic"><img src="assets/gemini.svg" alt=""></i>Gemini CLI</span></div></div>
+
+<section class="band" id="recursos"><div class="wrap">
+ <div class="head"><span class="tag rv">Recursos</span><h2 class="rv" style="--d:1">Um painel para cada pergunta <em>sobre o seu consumo.</em></h2><p class="lead rv" style="--d:2">Do total da semana à conversa que mais gastou, tudo sai dos registros que já estão na sua máquina.</p></div>
+ <div class="grid">
+  <article class="glass card wide rv"><div><span class="num">Visão geral</span><h3>Semana, últimas 5 horas e pico em um só olhar</h3><p>Indicadores no topo, um cartão por ferramenta e o gráfico de tokens por dia, de segunda a domingo, com o dia de hoje em destaque.</p></div>
+   <div class="kpis" style="flex:1.1;grid-template-columns:repeat(2,minmax(0,1fr))"><div class="k"><small>Tokens na semana</small><strong>271,3 mi</strong></div><div class="k"><small>Vs. semana anterior</small><strong>+12%</strong></div></div></article>
+  <article class="glass card rv" style="--d:1"><span class="num">Cotas</span><h3>Cotas de 5 horas e semanais</h3><p>Percentual usado e horário de renovação de cada janela. Se a fonte não informa, aparece “Indisponível”, nunca zero.</p></article>
+  <article class="glass card rv"><span class="num">Insights</span><h3>Histórico por período</h3><p>Calendário de atividade e evolução por ferramenta ou por modelo, de 7 dias a todo o histórico.</p></article>
+  <article class="glass card rv" style="--d:1"><span class="num">Conversas</span><h3>O ranking do que mais gastou</h3><p>Conversas ordenadas por tokens no intervalo escolhido, com projeto, título e ferramenta de origem.</p></article>
+  <article class="glass card rv" style="--d:2"><span class="num">Planos</span><h3>Mensalidades no mesmo lugar</h3><p>Cadastre o plano e o valor de cada assinatura para ver o que você paga ao lado do que usa.</p></article>
+ </div>
+</div></section>
+
+<section class="band" id="como-funciona" style="padding-top:0"><div class="wrap">
+ <div class="head"><span class="tag rv">Como funciona</span><h2 class="rv" style="--d:1">Três passos, <em>nenhuma configuração extra.</em></h2></div>
+ <div class="story">
+  <div class="steps">
+   <div class="step act" data-s="0"><span class="num">Passo 1</span><h2>Ele encontra seus registros.</h2><p>Ao abrir, o app procura as pastas que cada ferramenta já usa, como ~/.claude e ~/.codex, e soma os tokens sem duplicar eventos. A leitura roda em segundo plano, sem travar a janela.</p></div>
+   <div class="step" data-s="1"><span class="num">Passo 2</span><h2>As cotas ganham contexto.</h2><p>Os tokens contados nos registros ficam separados dos percentuais da assinatura. Cada cota mostra a janela da fonte, de 5 horas ou semanal, e quando renova.</p></div>
+   <div class="step" data-s="2"><span class="num">Passo 3</span><h2>O widget fica na borda da tela.</h2><p>Escolha um widget flutuante ou uma faixa presa à esquerda ou à direita do monitor. Ele mostra só ferramentas, cotas e renovações; os números de tokens ficam no painel.</p></div>
+  </div>
+  <div class="pin glass" aria-live="polite">
+   <div class="scene act" data-s="0"><span class="lbl">Fontes locais encontradas</span>
+    <div class="term"><b>✓</b> <i>~/.claude/projects</i> · Claude Code<br><b>✓</b> <i>~/.codex/sessions</i> · Codex<br><b>✓</b> <i>~/.codex/archived_sessions</i> · Codex<br><span style="opacity:.6">○ ~/.gemini/tmp · aguardando registros</span><br><br><span class="lbl">Semana atual</span><span style="color:var(--ink)">172.124.775 entrada · 972.872 saída</span></div></div>
+   <div class="scene" data-s="1"><span class="lbl" style="text-align:center">Cotas da assinatura</span>
+    <div class="big-rings"><figure><div class="ring" style="--c:var(--cx)" data-p="80"><strong>80%</strong></div><figcaption>Cota de 5 horas<br>renova às 01:01</figcaption></figure><figure><div class="ring" style="--c:var(--lav)" data-p="20"><strong>20%</strong></div><figcaption>Cota semanal<br>renova em 09/12</figcaption></figure></div></div>
+   <div class="scene" data-s="2"><div class="edge">
+    <div class="panel glass"><span class="lbl">IA Monitor · cotas</span><div class="row" style="margin-top:12px">Codex · 5 horas<b>80% usado</b></div><div class="bar in"><i style="--w:80%;--c:var(--cx)"></i></div><div class="row">Claude · semanal<b>18% usado</b></div><div class="bar in"><i style="--w:18%;--c:var(--cc)"></i></div></div>
+    <figure class="rail glass" style="margin:0"><div><div class="ring" style="--c:var(--cc)" data-p="42"><img src="assets/claude.svg" alt="" width="18" height="18"></div><figcaption>42%</figcaption></div><div><div class="ring" style="--c:var(--cx)" data-p="80"><span class="gpt" style="width:18px;height:18px"></span></div><figcaption>80%</figcaption></div></figure></div></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+ <div class="head"><span class="tag rv">Tokens × cotas</span><h2 class="rv" style="--d:1">Dois números diferentes, <em>cada um no seu lugar.</em></h2><p class="lead rv" style="--d:2">Contar tokens e saber quanto da assinatura sobrou são coisas distintas. O IA Monitor mostra as duas, sem misturar.</p></div>
+ <div class="split">
+  <article class="glass card rv"><span class="num">Registros locais</span><div class="counter" data-count="271300000">0</div><p>tokens nesta semana, somados por dia, ferramenta e modelo</p>
+   <div class="week" aria-hidden="true"><div><i style="--h:6%;--n:0"></i>SEG</div><div><i style="--h:14%;--n:1"></i>TER</div><div><i style="--h:100%;--n:2"></i>QUA</div><div class="today"><i style="--h:38%;--n:3"></i>QUI</div><div><i style="--h:4%;--n:4"></i>SEX</div><div><i style="--h:4%;--n:5"></i>SÁB</div><div><i style="--h:4%;--n:6"></i>DOM</div></div></article>
+  <article class="glass card rv" style="--d:1"><span class="num">Assinatura</span><div class="counter"><span data-count="80">0</span>%</div><p>da cota de 5 horas do Codex já usada</p>
+   <div class="qrow"><span>Cota de 5 horas</span><b class="mono">80% usado</b><div class="bar"><i style="--w:80%;--c:var(--cx)"></i></div><small>Renova em 03/12 às 01:01</small></div>
+   <div class="qrow"><span>Cota semanal</span><b class="mono">20% usado</b><div class="bar"><i style="--w:20%;--c:var(--cx)"></i></div><small>Renova em 09/12 às 08:57</small></div>
+   <div class="unav">Gemini CLI · cota de 5 horas <b>Indisponível</b></div></article>
+ </div>
+ <p class="note">Valores de exemplo</p>
+</div></section>
+
+<section class="band" id="sessionkey" style="padding-top:0"><div class="wrap">
+ <div class="head"><span class="tag rv">Conectar o Claude</span><h2 class="rv" style="--d:1">Pegue a sessionKey <em>em um minuto.</em></h2><p class="lead rv" style="--d:2">As cotas do Claude vêm da sua sessão no claude.ai. Copie a chave pelas ferramentas do desenvolvedor do navegador e cole no app.</p></div>
+ <div class="sk">
+  <ol class="sksteps">
+   <li class="glass rv" data-k="1"><span class="ic">1</span><div><h3>Abra o claude.ai</h3><p>Use Chrome, Edge, Brave ou Firefox, já logado na sua conta.</p></div></li>
+   <li class="glass rv" data-k="2"><span class="ic">2</span><div><h3>Pressione <kbd>F12</kbd></h3><p>Abre as ferramentas do desenvolvedor. No Mac, use <kbd>Cmd</kbd> + <kbd>Option</kbd> + <kbd>I</kbd>.</p></div></li>
+   <li class="glass rv" data-k="3"><span class="ic">3</span><div><h3>Vá em Aplicativo</h3><p>A aba se chama Application em inglês. No Firefox, procure Armazenamento.</p></div></li>
+   <li class="glass rv" data-k="4"><span class="ic">4</span><div><h3>Cookies › https://claude.ai</h3><p>Abra Cookies na lista da esquerda e clique no endereço do Claude.</p></div></li>
+   <li class="glass rv" data-k="5"><span class="ic">5</span><div><h3>Copie a sessionKey</h3><p>Clique na linha <span class="mono">sessionKey</span> e copie o valor completo. Ele começa com <span class="mono">sk-ant-sid</span>.</p></div></li>
+   <li class="glass rv" data-k="6"><span class="ic">6</span><div><h3>Cole no IA Monitor</h3><p>Em Configuração › Personalização › Cotas do Claude, cole no campo sessionKey e clique em Salvar e consultar.</p></div></li>
+  </ol>
+  <div class="skpin">
+   <div class="dev glass" id="dev" data-k="1" aria-hidden="true">
+    <div class="devbar"><i></i><i></i><i></i><span class="url"><b>claude.ai</b>/new</span></div>
+    <div class="devtabs"><span>Elementos</span><span>Console</span><span>Rede</span><span class="tab-app">Aplicativo</span></div>
+    <div class="devbody">
+     <ul class="tree"><li class="dim">Armazenamento local</li><li class="cookies">▾ Cookies</li><li class="site">https://claude.ai</li></ul>
+     <div class="ctable"><div class="ch"><span>Nome</span><span>Valor</span></div>
+      <div><span>anthropic-device-id</span><span>3f1c…a92e</span></div>
+      <div><span>lastActiveOrg</span><span>8d2b…41f0</span></div>
+      <div class="key"><span>sessionKey</span><span>sk-ant-sid01-••••••••••••</span></div>
+      <div><span>__cf_bm</span><span>Qm7x…zT0</span></div></div>
+    </div>
+    <div class="paste"><span class="lbl">IA Monitor · Cotas do Claude</span><div class="field"><span>sessionKey</span><i>••••••••••••••••</i></div><span class="savebtn">Salvar e consultar</span></div>
+   </div>
+   <p class="warn rv"><b>Cuidado:</b> a sessionKey dá acesso à sua conta do Claude. Não compartilhe e cole somente no IA Monitor. Se o Claude encerrar a sessão, as cotas aparecem como indisponíveis; repita o passo a passo com a nova chave.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="band" id="privacidade" style="padding-top:0"><div class="wrap priv">
+ <div class="head" style="margin:0"><span class="tag rv">Privacidade</span><h2 class="rv" style="--d:1">Seus registros <em>não saem daqui.</em></h2><p class="lead rv" style="--d:2">O app usa só os metadados e as contagens necessários ao monitoramento.</p></div>
+ <div class="list">
+  <div class="glass rv"><span class="ic">01</span><h3>Leitura no seu computador</h3><p>Tokens, conversas e projetos são lidos das pastas locais de cada ferramenta.</p></div>
+  <div class="glass rv" style="--d:1"><span class="ic">02</span><h3>sessionKey protegida</h3><p>A chave do Claude serve só para consultar as cotas. Ela fica no cofre de senhas do sistema ou apenas em memória enquanto o app está aberto, e nunca vai para logs ou arquivos de configuração.</p></div>
+  <div class="glass rv" style="--d:2"><span class="ic">03</span><h3>Atualização sob seu controle</h3><p>Intervalos separados para os registros locais e para as cotas do Claude. O botão Atualizar funciona mesmo com a coleta automática desligada.</p></div>
+ </div>
+</div></section>
+
+<!-- Links de download e do GitHub: preencha o objeto LINKS no script ao final da página. -->
+<section class="band" id="download" style="padding-top:0"><div class="wrap">
+ <div class="head"><span class="tag rv">Download</span><h2 class="rv" style="--d:1">Baixe pronto <em>ou gere na sua máquina.</em></h2><p class="lead rv" style="--d:2">Escolha o pacote do seu sistema ou monte o app a partir do código no GitHub, com Python 3.10 ou superior.</p>
+  <div class="cta rv" style="--d:3;margin:6px 0 0"><a class="btn" data-link="github" href="#download"><svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>Ver código no GitHub</a><small class="soon" hidden>Link disponível em breve.</small></div></div>
+ <div class="dl">
+  <article class="glass card rv" data-os="mac" style="--d:0"><div class="badges"><span class="badge">VALIDADO · macOS INTEL</span><span class="badge mine-badge">SEU SISTEMA</span></div><h3>macOS</h3><p>Aplicativo <span class="mono">.app</span> pronto para abrir.</p>
+   <a class="btn pri dlbtn" data-link="mac" href="#download">Baixar para macOS <span>↓</span></a><small class="soon" hidden>Link disponível em breve.</small>
+   <details class="build"><summary>Gerar na sua máquina</summary><p>Na pasta do projeto baixado do GitHub. Gera <span class="mono">dist/Kliqo.app</span>; use Python x86_64 para Intel ou arm64 para Apple Silicon.</p><div class="code"><pre>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt pyinstaller
+.venv/bin/python -m PyInstaller --noconfirm --onedir --windowed --distpath dist --name Kliqo --icon kliqo/assets/kliqo-app.icns --add-data "kliqo/assets:kliqo/assets" desktop.py</pre><button class="copy" type="button">Copiar</button></div></details></article>
+  <article class="glass card rv" data-os="windows" style="--d:1"><div class="badges"><span class="badge off">WINDOWS</span><span class="badge mine-badge">SEU SISTEMA</span></div><h3>Windows</h3><p>Pasta com o executável e as bibliotecas.</p>
+   <a class="btn pri dlbtn" data-link="windows" href="#download">Baixar para Windows <span>↓</span></a><small class="soon" hidden>Link disponível em breve.</small>
+   <details class="build"><summary>Gerar na sua máquina</summary><p>Na pasta do projeto baixado do GitHub, no PowerShell. Gera a pasta <span class="mono">dist\Kliqo</span>.</p><div class="code"><pre>py -3 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt pyinstaller
+.\.venv\Scripts\python.exe -m PyInstaller --noconfirm --onedir --windowed --distpath dist --name Kliqo --add-data "kliqo/assets:kliqo/assets" desktop.py</pre><button class="copy" type="button">Copiar</button></div></details></article>
+  <article class="glass card rv" data-os="linux" style="--d:2"><div class="badges"><span class="badge off">LINUX</span><span class="badge mine-badge">SEU SISTEMA</span></div><h3>Linux</h3><p>Pasta com o executável; distribua a pasta inteira.</p>
+   <a class="btn pri dlbtn" data-link="linux" href="#download">Baixar para Linux <span>↓</span></a><small class="soon" hidden>Link disponível em breve.</small>
+   <details class="build"><summary>Gerar na sua máquina</summary><p>Na pasta do projeto baixado do GitHub. Gera a pasta <span class="mono">dist/Kliqo</span>.</p><div class="code"><pre>python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt pyinstaller
+.venv/bin/python -m PyInstaller --noconfirm --onedir --distpath dist --name Kliqo --add-data "kliqo/assets:kliqo/assets" desktop.py</pre><button class="copy" type="button">Copiar</button></div></details></article>
+ </div>
+</div></section>
+
+<section class="band" id="perguntas" style="padding-top:0"><div class="wrap">
+ <div class="head"><span class="tag rv">Perguntas</span><h2 class="rv" style="--d:1">Antes de instalar.</h2></div>
+ <div class="faq">
+  <details class="glass rv"><summary>Preciso criar uma conta?</summary><p>Não. O app lê os registros locais das ferramentas. Só as cotas do Claude pedem a sessionKey, que você cola uma vez em Personalização. Veja <a href="#sessionkey">como encontrar a sessionKey</a>.</p></details>
+  <details class="glass rv"><summary>Por que uma cota aparece como “Indisponível”?</summary><p>Quando a fonte não informa a cota ou o dado expirou, o app mostra “Indisponível” em vez de um zero que pareceria real.</p></details>
+  <details class="glass rv"><summary>Quando a semana começa?</summary><p>Na segunda-feira, no seu horário local. Os filtros de data somam apenas o consumo registrado no intervalo escolhido.</p></details>
+  <details class="glass rv"><summary>Posso escolher o que aparece no widget?</summary><p>Sim. Painel e widget têm seleções de ferramentas independentes, e o widget pode ficar flutuante ou preso a uma borda, no monitor que você escolher.</p></details>
+ </div>
+</div></section>
+
+<section class="wrap" style="padding-bottom:40px"><div class="glass final rv">
+ <h2>Pare de adivinhar <em>quanto ainda resta.</em></h2>
+ <p class="lead">Tokens, cotas e renovações de Claude Code, Codex e Gemini CLI num só painel.</p>
+ <a class="btn pri" href="#download">Baixar o IA Monitor <span>→</span></a>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>IA Monitor - Kliqo · monitoramento local de IA</span><span>Desenvolvido por <a class="credit" href="https://kliqo.tech" rel="noopener">Kliqo</a></span><span>Claude, Codex e Gemini são marcas de seus respectivos donos.</span></div></footer>
+
+<script>
+{
+// Preencha com os endereços finais. Enquanto estiverem vazios, os botões mostram "Link disponível em breve".
+const LINKS = {
+  github: '',
+  mac: '',
+  windows: '',
+  linux: '',
+};
+const root = document.documentElement;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav = document.getElementById('nav'), bar = document.getElementById('progress');
+const win = document.getElementById('win'), rail = document.getElementById('rail'), toast = document.getElementById('toast');
+
+const fmt = n => Math.round(n).toLocaleString('pt-BR');
+const countUp = el => {
+  const end = +el.dataset.count;
+  if (still) { el.textContent = fmt(end); return; }
+  const t0 = performance.now(), dur = 1600;
+  const tick = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = fmt(end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+};
+const fillRings = scope => scope.querySelectorAll('.ring[data-p]').forEach(r => animateRing(r));
+const animateRing = r => {
+  const end = +r.dataset.p;
+  if (still) { r.style.setProperty('--p', end); return; }
+  const t0 = performance.now();
+  const tick = t => { const k = Math.min(1, (t - t0) / 1300); r.style.setProperty('--p', end * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+};
+
+const reveal = new IntersectionObserver(entries => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    e.target.classList.add('in');
+    e.target.querySelectorAll('[data-count]').forEach(countUp);
+    fillRings(e.target);
+    reveal.unobserve(e.target);
+  }
+}, { threshold: 0.18, rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv').forEach(el => reveal.observe(el));
+
+const steps = [...document.querySelectorAll('.step')], scenes = [...document.querySelectorAll('.scene')];
+const showStep = i => {
+  steps.forEach(s => s.classList.toggle('act', +s.dataset.s === i));
+  scenes.forEach(s => { const on = +s.dataset.s === i; if (on && !s.classList.contains('act')) fillRings(s); s.classList.toggle('act', on); });
+};
+const stepWatch = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) showStep(+e.target.dataset.s);
+}, { rootMargin: '-45% 0px -45% 0px' });
+steps.forEach(s => stepWatch.observe(s));
+fillRings(scenes[0]);
+
+let ticking = false;
+const onScroll = () => {
+  ticking = false;
+  const y = scrollY, max = root.scrollHeight - innerHeight;
+  bar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+  nav.classList.toggle('on', y > 12);
+  if (still) return;
+  const k = Math.min(1, y / 600);
+  win.style.setProperty('--tilt', `${10 - 10 * k}deg`);
+  win.style.setProperty('--py', `${y * -0.06}px`);
+  rail.style.setProperty('--py2', `${y * -0.16}px`);
+  toast.style.setProperty('--py3', `${y * -0.24}px`);
+};
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+onScroll();
+
+const OS_NAMES = { mac: 'macOS', windows: 'Windows', linux: 'Linux' };
+const ua = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '').toLowerCase();
+const mine = /mac/.test(ua) && !/iphone|ipad/.test(ua) ? 'mac' : /win/.test(ua) ? 'windows' : /linux/.test(ua) && !/android/.test(navigator.userAgent.toLowerCase()) ? 'linux' : '';
+document.querySelectorAll('[data-link]').forEach(a => {
+  const url = LINKS[a.dataset.link];
+  const note = a.nextElementSibling?.classList.contains('soon') ? a.nextElementSibling : null;
+  if (url) { a.href = url; a.rel = 'noopener'; return; }
+  a.setAttribute('aria-disabled', 'true');
+  a.addEventListener('click', e => { e.preventDefault(); if (note) note.hidden = false; });
+});
+if (mine) {
+  document.querySelector(`.dl [data-os="${mine}"]`)?.classList.add('mine');
+  const hero = document.getElementById('hero-dl');
+  hero.firstChild.textContent = `Baixar para ${OS_NAMES[mine]} `;
+  hero.href = LINKS[mine] || '#download';
+}
+
+const dev = document.getElementById('dev'), skSteps = [...document.querySelectorAll('.sksteps li')];
+const skWatch = new IntersectionObserver(entries => {
+  for (const e of entries) if (e.isIntersecting) {
+    dev.dataset.k = e.target.dataset.k;
+    skSteps.forEach(li => li.classList.toggle('act', li === e.target));
+  }
+}, { rootMargin: '-40% 0px -50% 0px' });
+skSteps.forEach(li => skWatch.observe(li));
+
+document.querySelectorAll('.copy').forEach(btn => btn.addEventListener('click', async () => {
+  const text = btn.previousElementSibling.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copiado'; }
+  catch { btn.textContent = 'Selecione e copie'; const r = document.createRange(); r.selectNodeContents(btn.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+  setTimeout(() => btn.textContent = 'Copiar', 1800);
+}));
+}
+</script>
+</body>
+</html>
